@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Daltonize — Color Accessibility",
+  "version": "0.1.0",
+  "description": "Real-time color filter for color blindness accessibility",
+
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/inject.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup/index.html"
+
+  },
+
+  "commands": {
+    "toggle-filter": {
+      "suggested_key": { "default": "Ctrl+Shift+L", "mac": "Command+Shift+L" },
+      "description": "Toggle color filter on/off"
+    }
+  }
+}
